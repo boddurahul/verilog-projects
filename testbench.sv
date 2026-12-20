@@ -1,33 +1,27 @@
 // Code your testbench here
 // or browse Examples
-/*module tb;
-  reg [3:0] a;
-  wire [2:0] y;
-
-  evenparity even_inst(a,y);
-
+module  tb;
+  reg[2:0]a;
+  reg en;
+  wire[7:0] y;
+  
+  decoder decoder_inst(a,en,y);
+  
   initial
-  begin
-    a = 4'b0111;
-    #10;
-    $display("y = %d", y);
-  end
-endmodule*/
+    begin
+      $monitor("a = %b , y = %b ",a,y);
+      en = 0;
+      a = 3'b000 ;
+      #10 a = 3'b001 ;
+      #10 a = 3'b010 ;
+      #10 a = 3'b011 ;
+      #10 a = 3'b100 ;
+      #10 a = 3'b101 ;
+      #10 a = 3'b110 ;
+      #10 a = 3'b111 ;
+      #10;
+      en = 1; #10;
+      
 
-module tb;
-
- reg [3:0] a;
- wire even,odd;
-
-  evenorodd inst(a,even,odd);
-
- initial
-  begin
-    $monitor("a=%b Even=%b Odd=%b",a,even,odd);
-
-    a = 4'b1010;
-    #10 a = 4'b1011;
-    #10 a = 4'b1100;
-  end
-
+    end
 endmodule
